@@ -1,4 +1,4 @@
-import React, {useState} from 'react'
+import React, { useState } from 'react'
 
 const Login = () => {
     const [email, setEmail] = useState('')
@@ -10,56 +10,70 @@ const Login = () => {
             setMensagem('Preencha todos os campos!')
             return
         }
+
         if (email === 'admin@gmail.com' && senha === '123') {
             setMensagem('Acesso liberado!')
-        } else{
+        } else {
             setMensagem('Email ou senha incorretos!')
         }
     }
 
-  return (
-    <>
-      <div className="container">
-        <h1 className="logo">
-            <span className="ultra">Ultra</span>Frame
-        </h1>
+    return (
+        <div className="container">
 
-        <div className="login-box">
-            <h2>Login</h2>
+            {/* LOGO */}
+            <h1 className="logo">
+                <span className="ultra">Ultra</span>Frame
+            </h1>
 
-            <label>Email</label>
-            <input 
-                type="email"
-                placeholder="Insira o seu email"
-                id="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-            />
+            {/* CAIXA DE LOGIN */}
+            <div className="login-box">
 
-            <label>Senha</label>
-            <input
-                type="password"
-                placeholder="Insira a sua senha"
-                id="senha"
-                value={senha}
-                onChange={(e) => setSenha(e.target.value)}
-            />
+                {/* MENSAGEM */}
+                <div
+                    id="mensagem"
+                    className={mensagem ? 'mensagem-visivel' : ''}
+                >
+                    {mensagem}
+                </div>
 
-            <a href="#" className="btn-esqueci-senha">
-                Esqueci minha senha
-            </a>
+                {/* TÍTULO */}
+                <h2>Login</h2>
 
-            <div id="mensagem">{mensagem}</div>
+                {/* EMAIL */}
+                <label>Email</label>
 
-            <button type="button" onClick={logar}>
-                Entrar
-            </button>
+                <input
+                    type="email"
+                    placeholder="Insira o seu email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                />
+
+                {/* SENHA */}
+                <label>Senha</label>
+
+                <input
+                    type="password"
+                    placeholder="Insira a sua senha"
+                    value={senha}
+                    onChange={(e) => setSenha(e.target.value)}
+                />
+
+                {/* ESQUECI A SENHA */}
+                <a href="#" className="btn-esqueci-senha">
+                    Esqueci minha senha
+                </a>
+
+                {/* BOTÃO */}
+                <button type="button" onClick={logar}>
+                    Entrar
+                </button>
+
+            </div>
 
         </div>
-
-      </div>
-    </>
-  )
+    )
 }
 
 export default Login
