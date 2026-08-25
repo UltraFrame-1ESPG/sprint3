@@ -1,6 +1,6 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 
-const Login = () => {
+const Login = ({onLogin}) => {
     const [email, setEmail] = useState('')
     const [senha, setSenha] = useState('')
     const [mensagem, setMensagem] = useState('')
@@ -10,9 +10,12 @@ const Login = () => {
             setMensagem('Preencha todos os campos!')
             return
         }
-
         if (email === 'admin@gmail.com' && senha === '123') {
             setMensagem('Acesso liberado!')
+
+            setTimeout(() => {
+                onLogin()
+            }, 2000)
         } else {
             setMensagem('Email ou senha incorretos!')
         }
@@ -20,7 +23,6 @@ const Login = () => {
 
     return (
         <div className="container">
-
             {/* LOGO */}
             <h1 className="logo">
                 <span className="ultra">Ultra</span>Frame
@@ -30,15 +32,14 @@ const Login = () => {
             <div className="login-box">
 
                 {/* MENSAGEM */}
-                <div
-                    id="mensagem"
-                    className={mensagem ? 'mensagem-visivel' : ''}
-                >
+                <div id="mensagem" className={mensagem ? 'mensagem-visivel' : ''} >
                     {mensagem}
                 </div>
 
                 {/* TÍTULO */}
-                <h2>Login</h2>
+                <h2 className={mensagem ? 'login-titulo-escondido' : ''}>
+                    Login
+                </h2>
 
                 {/* EMAIL */}
                 <label>Email</label>
@@ -71,7 +72,6 @@ const Login = () => {
                 </button>
 
             </div>
-
         </div>
     )
 }

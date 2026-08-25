@@ -10,29 +10,27 @@
     --color4: #d9d9d9;
     --color5: #ffffff;
     --color6: #8d8db8;
-
     --font-family: "Rambla", sans-serif;
 }
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-
 body {
     background-color: var(--color1);
     min-height: 100vh;
-    font-family: var(--font-family);
+    font-family: "Rambla", sans-serif;
+    overflow-x: hidden;
 }
-
 .container {
     width: 100%;
     min-height: 100vh;
+    background-color: var(--color1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
-
-/* LOGO */
-
 .logo {
     text-align: center;
     color: var(--color3);
@@ -45,151 +43,361 @@ body {
     color: var(--color6);
 }
 
-/* CAIXA DE LOGIN */
-
 .login-box {
-    position: relative;
     width: 100%;
-    min-height: 500px;
-
+    min-height: 650px;
     background-color: var(--color2);
-
-    margin: 40px auto 0;
-
+    margin-top: 40px;
     border-radius: 50px 50px 0 0;
-
     display: flex;
     flex-direction: column;
     align-items: center;
-
-    padding-top: 40px;
-    padding-bottom: 60px;
+    padding-top: 35px;
+    position: relative;
 }
-
-/* MENSAGEM */
-
-#mensagem {
-    position: absolute;
-
-    top: 40px;
-    left: 50%;
-
-    transform: translateX(-50%);
-
-    width: 287px;
-    height: 83px;
-
+.login-box h2 {
+    color: var(--color5);
+    font-size: 55px;
+    font-family: "Mikalea";
+    margin-bottom: 35px;
+}
+.login-titulo-escondido {
+    visibility: hidden;
+}
+.login-box label {
+    width: 40%;
+    color: var(--color5);
+    margin-bottom: 5px;
+    font-family: "Rambla", sans-serif;
+    font-size: 16px;
+}
+.login-box input {
+    width: 40%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--color4);
+    margin-bottom: 25px;
+    font-family: "Rambla", sans-serif;
+    font-size: 16px;
+    outline: none;
+}
+.login-box input:focus {
+    outline: 2px solid var(--color3);
+}
+.btn-esqueci-senha {
+    width: 40%;
+    color: var(--color5);
+    margin-bottom: 10px;
+    font-family: "Rambla", sans-serif;
+    font-size: 16px;
+    text-decoration: none;
+}
+.btn-esqueci-senha:hover {
+    text-decoration: underline;
+}
+.login-box button {
+    padding: 10px 35px;
+    border: none;
+    border-radius: 10px;
     background-color: var(--color1);
     color: var(--color5);
-
-    border-radius: 10px;
-
+    cursor: pointer;
+    font-family: "Rambla", sans-serif;
+    font-size: 16px;
+    margin-top: 0;
+}
+.login-box button:hover {
+    opacity: 0.85;
+}
+#mensagem {
+    position: fixed;
+    top: 150px;
+    left: 50%;
+    transform: translateX(-50%);
     display: flex;
     justify-content: center;
     align-items: center;
-
+    background-color: var(--color1);
+    color: var(--color5);
+    width: 287px;
+    min-height: 83px;
+    padding: 20px;
+    border-radius: 10px;
     font-family: "Rambla", sans-serif;
     font-size: 20px;
-
     text-align: center;
-
-
     opacity: 0;
-
-    transition: opacity 0.5s ease;
-    pointer-events: none;
+    visibility: hidden;
+    transition: 0.5s;
+    z-index: 100;
 }
-
 #mensagem.mensagem-visivel {
     opacity: 1;
+    visibility: visible;
 }
-
-/* TÍTULO LOGIN */
-
-.login-box h2 {
-    color: var(--color5);
-
-    font-size: 55px;
-
+.hero {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: var(--color1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 1;
+    transition: opacity 1s ease;
+}
+.hero-sumir {
+    opacity: 0;
+    pointer-events: none;
+}
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease;
+}
+.slide.ativo {
+    opacity: 1;
+    visibility: visible;
+}
+.slide > img {
+    width: 280px;
+    height: auto;
+    margin-top: 35px;
+}
+.slide .texto {
+    width: 50%;
+    min-height: 265px;
+    background-color: #000000;
+    border-radius: 20px;
+    margin-top: 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+.slide .texto h1 {
+    color: var(--color3);
     font-family: "Mikalea";
-
+    font-size: 64px;
+    line-height: 1.25;
+    margin: 0;
+    max-width: 90%;
+}
+.slide .texto p {
+    color: var(--color5);
+    font-family: "Rambla", sans-serif;
+    font-size: 30px;
+    margin-top: 15px;
+}
+#topo {
+    width: 100%;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 40px;
+    background-color: var(--color1);
+}
+#topo h1 {
+    color: var(--color3);
+    font-family: "Mikalea";
+    font-size: 50px;
+}
+#topo h1 span {
+    color: var(--color6);
+}
+#login img {
+    width: 45px;
+    height: auto;
+}
+main {
+    width: 100%;
+    padding: 20px;
+}
+.cards {
+    display: flex;
+    width: 100%;
+    gap: 20px;
+}
+#card_lateral {
+    width: 80px;
+    min-height: 650px;
+    background-color: var(--color2);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px 0;
+}
+#container_casa {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#icone_casa,
+#icone_saida {
+    width: 35px;
+    height: auto;
+}
+#card_lateral a {
+    display: flex;
+    justify-content: center;
+}
+#cards_esquerda {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+#cards_direita {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.card {
+    background-color: var(--color2);
+    border-radius: 20px;
+    padding: 25px;
+    color: var(--color5);
+}
+#card_estudantes,
+#card_normal,
+#usuarios {
+    min-height: 170px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.card h3 {
+    font-family: "Rambla", sans-serif;
+    font-size: 22px;
     margin-bottom: 15px;
 }
-
-/* LABELS */
-
-.login-box label {
-    width: 40%;
-
-    color: var(--color5);
-
+.card h2 {
+    font-family: "Mikalea";
+    font-size: 45px;
+    color: var(--color3);
     margin-bottom: 5px;
-
-    font-family: "Rambla", sans-serif;
-
-    font-size: 16px;
 }
-
-/* INPUTS */
-
-.login-box input {
-    width: 40%;
-
-    padding: 10px;
-
-    border: none;
-
-    border-radius: 8px;
-
-    background-color: var(--color4);
-
-    margin-bottom: 25px;
-
+.card h4 {
     font-family: "Rambla", sans-serif;
-
     font-size: 16px;
-
-    outline: none;
+    font-weight: normal;
 }
-
-/* ESQUECI A SENHA */
-
-.btn-esqueci-senha {
-    width: 40%;
-
-    color: var(--color5);
-
-    margin-bottom: 20px;
-
-    font-family: "Rambla", sans-serif;
-
-    font-size: 16px;
-
-    text-decoration: none;
+#grafico_linha {
+    min-height: 350px;
 }
-
-/* BOTÃO */
-
-.login-box button {
-    padding: 10px 35px;
-
-    border: none;
-
-    border-radius: 10px;
-
-    background-color: var(--color1);
-
-    color: var(--color5);
-
-    cursor: pointer;
-
-    font-family: "Rambla", sans-serif;
-
-    font-size: 16px;
-
-    transition: 0.2s;
+#imagem_grafico {
+    display: block;
+    margin: 20px auto 0;
+    max-width: 100%;
+    height: auto;
 }
-
-.login-box button:hover {
-    transform: scale(1.05);
+#grafico_pizza {
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#pizza_img {
+    width: 250px;
+    max-width: 100%;
+    margin-top: 20px;
+}
+body:not(.mostrar-site) #topo,
+body:not(.mostrar-site) main {
+    visibility: hidden;
+}
+body.mostrar-site #topo,
+body.mostrar-site main {
+    visibility: visible;
+}
+/* ===============
+   RESPONSIVIDADE
+==================*/
+@media (max-width: 768px) {
+    .logo {
+        font-size: 55px;
+    }
+    .login-box {
+        min-height: 650px;
+    }
+    .login-box label,
+    .login-box input,
+    .btn-esqueci-senha {
+        width: 70%;
+    }
+    .slide > img {
+        width: 220px;
+    }
+    .slide .texto {
+        width: 75%;
+    }
+    .slide .texto h1 {
+        font-size: 45px;
+    }
+    .slide .texto p {
+        font-size: 22px;
+    }
+    .cards {
+        flex-direction: column;
+    }
+    #card_lateral {
+        width: 100%;
+        min-height: 70px;
+        flex-direction: row;
+        padding: 15px 25px;
+    }
+    #cards_esquerda,
+    #cards_direita {
+        width: 100%;
+    }
+}
+@media (max-width: 480px) {
+    .logo {
+        font-size: 45px;
+    }
+    .login-box label,
+    .login-box input,
+    .btn-esqueci-senha {
+        width: 85%;
+    }
+    .login-box h2 {
+        font-size: 45px;
+    }
+    #mensagem {
+        width: 260px;
+    }
+    .slide > img {
+        width: 190px;
+    }
+    .slide .texto {
+        width: 90%;
+        min-height: 220px;
+    }
+    .slide .texto h1 {
+        font-size: 36px;
+    }
+    .slide .texto p {
+        font-size: 18px;
+    }
+    #topo {
+        padding: 15px 20px;
+    }
+    #topo h1 {
+        font-size: 38px;
+    }
 }
