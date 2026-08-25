@@ -1,0 +1,195 @@
+@font-face {
+    font-family: "Mikalea";
+    src: url("./fonts/Mikalea.ttf");
+}
+
+:root {
+    --color1: #020826;
+    --color2: #8b8bc7;
+    --color3: #b3b3e6;
+    --color4: #d9d9d9;
+    --color5: #ffffff;
+    --color6: #8d8db8;
+
+    --font-family: "Rambla", sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--color1);
+    min-height: 100vh;
+    font-family: var(--font-family);
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* LOGO */
+
+.logo {
+    text-align: center;
+    color: var(--color3);
+    font-size: 70px;
+    margin-top: 20px;
+    font-family: "Mikalea";
+}
+
+.ultra {
+    color: var(--color6);
+}
+
+/* CAIXA DE LOGIN */
+
+.login-box {
+    position: relative;
+    width: 100%;
+    min-height: 500px;
+
+    background-color: var(--color2);
+
+    margin: 40px auto 0;
+
+    border-radius: 50px 50px 0 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding-top: 40px;
+    padding-bottom: 60px;
+}
+
+/* MENSAGEM */
+
+#mensagem {
+    position: absolute;
+
+    top: 40px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 287px;
+    height: 83px;
+
+    background-color: var(--color1);
+    color: var(--color5);
+
+    border-radius: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: "Rambla", sans-serif;
+    font-size: 20px;
+
+    text-align: center;
+
+
+    opacity: 0;
+
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+#mensagem.mensagem-visivel {
+    opacity: 1;
+}
+
+/* TÍTULO LOGIN */
+
+.login-box h2 {
+    color: var(--color5);
+
+    font-size: 55px;
+
+    font-family: "Mikalea";
+
+    margin-bottom: 15px;
+}
+
+/* LABELS */
+
+.login-box label {
+    width: 40%;
+
+    color: var(--color5);
+
+    margin-bottom: 5px;
+
+    font-family: "Rambla", sans-serif;
+
+    font-size: 16px;
+}
+
+/* INPUTS */
+
+.login-box input {
+    width: 40%;
+
+    padding: 10px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background-color: var(--color4);
+
+    margin-bottom: 25px;
+
+    font-family: "Rambla", sans-serif;
+
+    font-size: 16px;
+
+    outline: none;
+}
+
+/* ESQUECI A SENHA */
+
+.btn-esqueci-senha {
+    width: 40%;
+
+    color: var(--color5);
+
+    margin-bottom: 20px;
+
+    font-family: "Rambla", sans-serif;
+
+    font-size: 16px;
+
+    text-decoration: none;
+}
+
+/* BOTÃO */
+
+.login-box button {
+    padding: 10px 35px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background-color: var(--color1);
+
+    color: var(--color5);
+
+    cursor: pointer;
+
+    font-family: "Rambla", sans-serif;
+
+    font-size: 16px;
+
+    transition: 0.2s;
+}
+
+.login-box button:hover {
+    transform: scale(1.05);
+}
