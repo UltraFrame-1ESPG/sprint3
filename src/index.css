@@ -10,6 +10,7 @@
     --color4: #d9d9d9;
     --color5: #ffffff;
     --color6: #8d8db8;
+    --color7: #414477;
     --font-family: "Rambla", sans-serif;
 }
 * {
@@ -230,6 +231,15 @@ body {
 #topo h1 span {
     color: var(--color6);
 }
+#login {
+    width: 72px;
+    height: 72px;
+    background-color: var(--color4);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 #login img {
     width: 45px;
     height: auto;
@@ -255,6 +265,10 @@ main {
     padding: 25px 0;
 }
 #container_casa {
+    width: 52px;
+    height: 52px;
+    background-color: var(--color7);
+    border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
