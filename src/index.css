@@ -4,13 +4,14 @@
 }
 
 :root {
-    --color1: #020826;
-    --color2: #8b8bc7;
-    --color3: #b3b3e6;
-    --color4: #d9d9d9;
-    --color5: #ffffff;
-    --color6: #8d8db8;
-    --color7: #414477;
+    --color1: #0A1123;
+    --color2: #8387C4;
+    --color3: #9692C1;
+    --color4: #B9B2E8;
+    --color5: #D9D9D9;
+    --color6: #898CAB;
+    --color7: #3A3E6D;
+    --color-light-card: #A3A7D9;
     --font-family: "Rambla", sans-serif;
 }
 * {
@@ -282,27 +283,39 @@ main {
     display: flex;
     justify-content: center;
 }
+#botao_saida {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+.linha_saida {
+    width: 35px;
+    height: 2px;
+    background-color: var(--color5);
+}
 #cards_esquerda {
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 30px;
 }
 #cards_direita {
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 30px;
 }
 .card {
     background-color: var(--color2);
     border-radius: 20px;
     padding: 25px;
-    color: var(--color5);
+    color: var(--color1);
 }
 #card_estudantes,
 #card_normal,
 #usuarios {
+    background-color: var(--color-light-card) !important;
     min-height: 170px;
     display: flex;
     flex-direction: column;
@@ -311,21 +324,28 @@ main {
 .card h3 {
     font-family: "Rambla", sans-serif;
     font-size: 22px;
+    color: var(--color1);
+    font-weight: normal;
     margin-bottom: 15px;
 }
 .card h2 {
-    font-family: "Mikalea";
+    font-family: "Rambla", sans-serif;
     font-size: 45px;
-    color: var(--color3);
+    font-weight: bold;
+    color: var(--color1);
     margin-bottom: 5px;
 }
 .card h4 {
     font-family: "Rambla", sans-serif;
     font-size: 16px;
     font-weight: normal;
+    color: var(--color1);
 }
 #grafico_linha {
-    min-height: 350px;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 20px 20px 20px;
 }
 #imagem_grafico {
     display: block;

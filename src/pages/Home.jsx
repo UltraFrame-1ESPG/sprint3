@@ -92,7 +92,8 @@ const Home = () => {
                     
                 </div>
 
-                <a href="#">
+                <a href="#" id="botao_saida">
+                    <span className="linha_saida"></span>
                     <img src={Saida} alt="Deslogar" id="icone_saida" />
                 </a>
             </nav>
