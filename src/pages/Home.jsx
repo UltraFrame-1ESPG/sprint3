@@ -1,4 +1,4 @@
-import React from 'react'
+import React, {useEffect} from 'react'
 import Logo from '../assets/Logo.png'
 import LoginIcon from '../assets/login.png'
 import Casa from '../assets/casa.png'
@@ -7,26 +7,69 @@ import GraficoLinhas from '../assets/GraficoLinhas.png'
 import GraficoPizza from '../assets/GraficoPizza.png'
 
 const Home = () => {
+
+    useEffect(() => {
+        const hero = document.querySelector(".hero")
+        const slides = document.querySelectorAll(".slide")
+        const body = document.body
+
+        let slideAtual = 0
+
+        const intervaloSlides = setInterval(() => {
+            if (slides.length > 0) {
+                slides[slideAtual].classList.remove("ativo")
+                slideAtual = (slideAtual + 1) % slides.length
+                slides[slideAtual].classList.add("ativo")
+            }
+        }, 2000)
+
+        const tempoHero = setTimeout(() => {
+            clearInterval(intervaloSlides)
+            if (hero) {
+                hero.classList.add("hero-sumir")
+            }
+            body.classList.add("mostrar-site")
+            setTimeout(() => {
+                if (hero) {
+                    hero.remove()
+                }
+            }, 1000)
+        }, 5000)
+        return () => {
+            clearInterval(intervaloSlides)
+            clearTimeout(tempoHero)
+        }
+    }, [])
+
   return (
     <>
     {/* HERO */}
-    <section className="hero">
-        <div className="slide ativo">
-            <img src={Logo} alt="Logo UltraFrame"/>
-            <div className="texto">
-                <h1>Bem-vindo, Administrador</h1>
-                <p>Carregando seu painel...</p>
-            </div>
-        </div>
+<section className="hero">
 
-        <div className="slide">
-            <img src={Logo} alt="Logo UltraFrame"/>
-            <div className="texto">
-                <h1>Controle Total</h1>
-                <p>Preparando dados em tempo real.</p>
-            </div>
+    {/* IMAGEM DE FUNDO */}
+    <img
+        className="hero-fundo"
+        src={Logo}
+        alt="UltraFrame"
+    />
+
+    {/* AVISO 1 */}
+    <div className="slide ativo">
+        <div className="texto">
+            <h1>Bem-vindo, Administrador</h1>
+            <p>Carregando seu painel...</p>
         </div>
-    </section>
+    </div>
+
+    {/* AVISO 2 */}
+    <div className="slide">
+        <div className="texto">
+            <h1>Controle Total</h1>
+            <p>Preparando dados em tempo real.</p>
+        </div>
+    </div>
+
+</section>
 
     {/* TÍTULO */}
     <div id="topo">

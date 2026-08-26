@@ -112,7 +112,7 @@ body {
 }
 #mensagem {
     position: fixed;
-    top: 150px;
+    top: 157px;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
@@ -156,6 +156,8 @@ body {
 }
 .slide {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
     display: flex;
@@ -164,27 +166,38 @@ body {
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.5s ease;
+    z-index: 2;
 }
 .slide.ativo {
     opacity: 1;
     visibility: visible;
 }
-.slide > img {
-    width: 280px;
-    height: auto;
-    margin-top: 35px;
+.hero-fundo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center -40px;
+    z-index: 1;
 }
 .slide .texto {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     width: 50%;
-    min-height: 265px;
+    min-height: 190px;
     background-color: #000000;
     border-radius: 20px;
-    margin-top: 70px;
+    padding: 25px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
+    z-index: 3;
 }
 .slide .texto h1 {
     color: var(--color3);
