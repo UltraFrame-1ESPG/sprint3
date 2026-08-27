@@ -225,12 +225,12 @@ body {
     background-color: var(--color1);
 }
 #topo h1 {
-    color: var(--color3);
+    color: var(--color2);
     font-family: "Mikalea";
-    font-size: 50px;
+    font-size: 70px;
 }
 #topo h1 span {
-    color: var(--color6);
+    color: var(--color3);
 }
 #login {
     width: 72px;
@@ -400,17 +400,58 @@ body.mostrar-site main {
         font-size: 22px;
     }
     .cards {
-        flex-direction: column;
+        flex-direction: row;
+        gap: 20px;
+        align-items: flex-start;
     }
     #card_lateral {
-        width: 100%;
-        min-height: 70px;
-        flex-direction: row;
-        padding: 15px 25px;
+        width: 55px;
+        min-width: 55px;
+        min-height: 650px;
+        flex-direction: column;
+        padding: 25px 0;
     }
-    #cards_esquerda,
+    #icone_casa,
+    #icone_saida {
+        width: 35px;
+    }
+    #cards_esquerda {
+        flex: 1;
+        min-width: 0;
+        width: auto;
+    }
     #cards_direita {
+        flex: 1;
+        min-width: 0;
+        width: auto;
+    }
+    .card {
+        padding: 20px;
+    }
+    .card h3 {
+        font-size: 20px;
+        line-height: 1.25;
+    }
+    .card h2 {
+        font-size: 40px;
+    }
+    .card h4 {
+        font-size: 15px;
+    }
+    #grafico_linha {
+        min-height: 220px;
+    }
+    #imagem_grafico {
         width: 100%;
+        max-width: 100%;
+    }
+    #grafico_pizza {
+        min-height: 260px;
+    }
+    #pizza_img {
+        width: 150px;
+        max-width: 100%;
+        margin-top: 10px;
     }
 }
 @media (max-width: 480px) {
@@ -445,6 +486,71 @@ body.mostrar-site main {
         padding: 15px 20px;
     }
     #topo h1 {
-        font-size: 38px;
+        font-size: 45px;
+    }
+    #login {
+        width: 60px;
+        height: 60px;
+    }
+    #login img {
+        width: 38px;
+    }
+    .cards {
+        flex-direction: row;
+        gap: 15px;
+    }
+    #card_lateral {
+        width: 50px;
+        min-width: 50px;
+        min-height: 600px;
+        padding: 20px 0;
+    }
+    #container_casa {
+        width: 42px;
+        height: 42px;
+    }
+    #icone_casa,
+    #icone_saida {
+        width: 30px;
+    }
+    .linha_saida {
+        width: 30px;
+    }
+    #cards_esquerda,
+    #cards_direita {
+        min-width: 0;
+        width: auto;
+        gap: 20px;
+    }
+    .card {
+        padding: 18px;
+        border-radius: 20px;
+    }
+    .card h3 {
+        font-size: 18px;
+        line-height: 1.25;
+        margin-bottom: 12px;
+    }
+    .card h2 {
+        font-size: 34px;
+    }
+    .card h4 {
+        font-size: 14px;
+    }
+    #grafico_linha {
+        min-height: 200px;
+        padding: 20px 15px;
+    }
+    #imagem_grafico {
+        width: 100%;
+        margin-top: 15px;
+    }
+    #grafico_pizza {
+        min-height: 230px;
+        padding: 18px;
+    }
+    #pizza_img {
+        width: 110px;
+        margin-top: 5px;
     }
 }
