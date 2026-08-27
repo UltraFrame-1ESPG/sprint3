@@ -6,12 +6,14 @@ import GraficoLinha from '../components/GraficoLinha'
 import GraficoPizza from '../components/GraficoPizza'
 import Card from '../components/Card'
 
-const Home = () => {
+const Home = ({onLogout}) => {
 
     useEffect(() => {
         const hero = document.querySelector(".hero")
         const slides = document.querySelectorAll(".slide")
         const body = document.body
+
+        body.classList.remove("mostrar-site")
 
         let slideAtual = 0
 
@@ -44,7 +46,7 @@ const Home = () => {
   return (
     <>
     {/* HERO */}
-<section className="hero">
+    <section className="hero">
 
     {/* IMAGEM DE FUNDO */}
     <img
@@ -77,7 +79,7 @@ const Home = () => {
         {/* CARDS GERAIS */}
         <section className="cards">
 
-            <Navegacao/>
+            <Navegacao onLogout = {onLogout}/>
 
             {/* CARDS ESQUERDA */}
             <section id="cards_esquerda">
@@ -104,7 +106,7 @@ const Home = () => {
 
             {/* CARDS DIREITA */}
             <section id="cards_direita">
-                
+
                 <GraficoPizza/>
 
                 {/* CARD USUARIOS */}

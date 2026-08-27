@@ -1,6 +1,9 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 const Login = ({onLogin}) => {
+    useEffect(() => {
+        document.body.classList.remove('mostrar-site')
+    }, [])
     const [email, setEmail] = useState('')
     const [senha, setSenha] = useState('')
     const [mensagem, setMensagem] = useState('')
