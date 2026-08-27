@@ -1,10 +1,10 @@
 import React, {useEffect} from 'react'
 import Logo from '../assets/Logo.png'
-import LoginIcon from '../assets/login.png'
-import Casa from '../assets/casa.png'
-import Saida from '../assets/saida.png'
-import GraficoLinhas from '../assets/GraficoLinhas.png'
-import GraficoPizza from '../assets/GraficoPizza.png'
+import Header from '../components/Header'
+import Navegacao from '../components/Navegacao'
+import GraficoLinha from '../components/GraficoLinha'
+import GraficoPizza from '../components/GraficoPizza'
+import Card from '../components/Card'
 
 const Home = () => {
 
@@ -71,70 +71,51 @@ const Home = () => {
 
 </section>
 
-    {/* TÍTULO */}
-    <div id="topo">
-        <h1>
-            <span>Ultra</span>Frame
-        </h1>
-
-        <div id="login">
-            <img src={LoginIcon} alt="Login" />
-        </div>
-    </div>
+    <Header/>
 
     <main>
         {/* CARDS GERAIS */}
         <section className="cards">
 
-            <nav id="card_lateral">
-                <div id="container_casa">
-                    <img src={Casa} alt="Ícone Casa" id="icone_casa" />
-                    
-                </div>
-
-                <a href="#" id="botao_saida">
-                    <span className="linha_saida"></span>
-                    <img src={Saida} alt="Deslogar" id="icone_saida" />
-                </a>
-            </nav>
+            <Navegacao/>
 
             {/* CARDS ESQUERDA */}
             <section id="cards_esquerda">
 
-                <div className="card card-esq" id="card_estudantes">
-                    <h3>Total de acessos ao modo estudante</h3>
-                    <h2>1.302.300</h2>
-                    <h4>Esse mês</h4>
-                </div>
+                <Card
+                    id="card_estudantes"
+                    classe="card-esq"
+                    titulo="Total de acessos ao modo estudante"
+                    valor="1.302.300"
+                    periodo="Esse mês"
+                />
 
-                {/* CARD NORMAL */}
-                <div className="card card-esq" id="card_normal">
-                    <h3>Total de acessos ao modo normal</h3>
-                    <h2>3.426.034</h2>
-                    <h4>Esse mês</h4>
-                </div>
+                <Card
+                    id="card_normal"
+                    classe="card-esq"
+                    titulo="Total de acessos ao modo normal"
+                    valor="3.426.034"
+                    periodo="Esse mês"
+                />
 
-                {/* GRAFICO LINHA */}
-                <div className="card card-esq" id="grafico_linha">
-                    <h3>Gráfico de crescimento do acesso ao longo do tempo</h3>
-                    <img src={GraficoLinhas} width="90%" alt="Gráfico Linha" id="imagem_grafico" />
-                </div>
+                <GraficoLinha/>
+
             </section>
 
             {/* CARDS DIREITA */}
             <section id="cards_direita">
-                {/* GRAFICO DE PIZZA */}
-                <div className="card card-dir" id="grafico_pizza">
-                    <h3>Precisão de detecção de texto</h3>
-                    <img src={GraficoPizza} alt="Gráfico de Pizza" id="pizza_img" />
-                </div>
+                
+                <GraficoPizza/>
 
                 {/* CARD USUARIOS */}
-                <div className="card card-dir" id="usuarios">
-                    <h3>Total de usuários</h3>
-                    <h2>300.000</h2>
-                    <h4>Esse ano</h4>
-                </div>
+                <Card
+                    id="usuarios"
+                    classe="card-dir"
+                    titulo="Total de usuários"
+                    valor="300.000"
+                    periodo="Esse ano"
+                />
+
             </section>
         </section>
     </main>
