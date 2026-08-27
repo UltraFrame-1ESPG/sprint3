@@ -55,4 +55,4 @@ A Inteligência Artificial foi utilizada como ferramenta de apoio durante o dese
 https://github.com/UltraFrame-1ESPG/sprint3
 
 **Vercel:**
-*Adicionar link do deploy*
+https://sprint3-iota-eight.vercel.app/
