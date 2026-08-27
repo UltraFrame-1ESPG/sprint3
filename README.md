@@ -1,16 +1,58 @@
-# React + Vite
+# 📌 Dashboard UltraFrame
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sistema desenvolvido para gerenciamento de acessos e aproveitamento do Modo Estudante, migrado para React na Sprint 3 utilizando componentes funcionais e organização modular.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 👥 Integrantes
 
-## React Compiler
+| Nome                            | RM       |
+| ------------------------------- | -------- |
+| Eduarda Soares Moraes           | RM569369 |
+| Isabella Yogui Kohara           | RM569777 |
+| Marcella Pinheiro Silva         | RM569457 |
+| Mariana Malagutti Gomes Peixoto | RM570290 |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🛠️ Tecnologias Utilizadas
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+* React
+* JavaScript
+* CSS
+* Vite
+* Git e GitHub
+
+---
+
+## ▶️ Como Executar
+
+Para executar o projeto em outra máquina, basta clonar o repositório, acessar a pasta do projeto e instalar as dependências:
+
+git clone https://github.com/UltraFrame-1ESPG/sprint3.git
+cd sprint3
+npm install
+npm run dev
+
+---
+
+## 🔐 Login para Teste
+
+**E-mail:** "admin@gmail.com"
+**Senha:** "123"
+
+---
+
+## 🤖 Inteligência Artificial
+
+A Inteligência Artificial foi utilizada como ferramenta de apoio durante o desenvolvimento do projeto, principalmente para esclarecer dúvidas pontuais, auxiliar na identificação de alguns erros, contribuir com pequenos ajustes no código e na organização da aplicação e auxiliar na elaboração do README.
+
+---
+
+## 🔗 Links
+
+**GitHub:**
+https://github.com/UltraFrame-1ESPG/sprint3
+
+**Vercel:**
+*Adicionar link do deploy*
