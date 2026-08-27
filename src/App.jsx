@@ -3,10 +3,12 @@ import Login from './pages/Login'
 import Home from './pages/Home'
 
 const App = () => {
-    const [logado, setLogado] = useState(false)
+    const [logado, setLogado] = useState(
+        localStorage.getItem('logado') === 'true'
+    )
 
     const fazerLogout = () => {
-        document.body.classList.remove('mostrar-site')
+        localStorage.removeItem('logado')
         setLogado(false)
     }
 

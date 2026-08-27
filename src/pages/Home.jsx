@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react'
+import React, { useEffect, useState } from 'react'
 import Logo from '../assets/Logo.png'
 import Header from '../components/Header'
 import Navegacao from '../components/Navegacao'
@@ -6,14 +6,11 @@ import GraficoLinha from '../components/GraficoLinha'
 import GraficoPizza from '../components/GraficoPizza'
 import Card from '../components/Card'
 
-const Home = ({onLogout}) => {
+const Home = ({ onLogout }) => {
+    const [mostrarHero, setMostrarHero] = useState(true)
 
     useEffect(() => {
-        const hero = document.querySelector(".hero")
         const slides = document.querySelectorAll(".slide")
-        const body = document.body
-
-        body.classList.remove("mostrar-site")
 
         let slideAtual = 0
 
@@ -25,53 +22,51 @@ const Home = ({onLogout}) => {
             }
         }, 2000)
 
-        const tempoHero = setTimeout(() => {
-            clearInterval(intervaloSlides)
+        const tempoSumir = setTimeout(() => {
+            const hero = document.querySelector(".hero")
+
             if (hero) {
                 hero.classList.add("hero-sumir")
             }
-            body.classList.add("mostrar-site")
+
             setTimeout(() => {
-                if (hero) {
-                    hero.remove()
-                }
+                setMostrarHero(false)
             }, 1000)
-        }, 5000)
+
+            clearInterval(intervaloSlides)
+    }, 5000)
+
         return () => {
             clearInterval(intervaloSlides)
-            clearTimeout(tempoHero)
+            clearTimeout(tempoSumir)
         }
     }, [])
 
   return (
     <>
     {/* HERO */}
-    <section className="hero">
+    {mostrarHero && (
+        <section className="hero">
+            <img
+                className="hero-fundo"
+                src={Logo}
+                alt="UltraFrame"
+            />
+            <div className="slide ativo">
+                <div className="texto">
+                    <h1>Bem-vindo, Administrador</h1>
+                    <p>Carregando seu painel...</p>
+                </div>
+            </div>
+            <div className="slide">
+                <div className="texto">
+                    <h1>Controle Total</h1>
+                    <p>Preparando dados em tempo real.</p>
+                </div>
+            </div>
 
-    {/* IMAGEM DE FUNDO */}
-    <img
-        className="hero-fundo"
-        src={Logo}
-        alt="UltraFrame"
-    />
-
-    {/* AVISO 1 */}
-    <div className="slide ativo">
-        <div className="texto">
-            <h1>Bem-vindo, Administrador</h1>
-            <p>Carregando seu painel...</p>
-        </div>
-    </div>
-
-    {/* AVISO 2 */}
-    <div className="slide">
-        <div className="texto">
-            <h1>Controle Total</h1>
-            <p>Preparando dados em tempo real.</p>
-        </div>
-    </div>
-
-</section>
+        </section>
+    )}
 
     <Header/>
 

@@ -364,14 +364,6 @@ main {
     max-width: 100%;
     margin-top: 20px;
 }
-body:not(.mostrar-site) #topo,
-body:not(.mostrar-site) main {
-    visibility: hidden;
-}
-body.mostrar-site #topo,
-body.mostrar-site main {
-    visibility: visible;
-}
 /* ===============
    RESPONSIVIDADE
 ==================*/

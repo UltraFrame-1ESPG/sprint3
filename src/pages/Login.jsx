@@ -1,9 +1,6 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 
 const Login = ({onLogin}) => {
-    useEffect(() => {
-        document.body.classList.remove('mostrar-site')
-    }, [])
     const [email, setEmail] = useState('')
     const [senha, setSenha] = useState('')
     const [mensagem, setMensagem] = useState('')
@@ -15,6 +12,8 @@ const Login = ({onLogin}) => {
         }
         if (email === 'admin@gmail.com' && senha === '123') {
             setMensagem('Acesso liberado!')
+
+            localStorage.setItem('logado', 'true')
 
             setTimeout(() => {
                 onLogin()
